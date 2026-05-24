@@ -7,6 +7,6 @@ public class HelloController {
 
     @GetMapping("/")
     public String hello() {
-        return "Hello From GitOps!";
+        return "Hello From GitOps v2!";
     }
 }
