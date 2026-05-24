@@ -26,3 +26,48 @@ minikube status
 minikube start
 kubectl apply -f k8s/
 
+kubectl create namespace argocd
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl get pods -n argocd
+kubectl port-forward svc/argocd-server -n argocd 8081:443
+https://localhost:8081
+
+kubectl get secret argocd-initial-admin-secret -n argocd -o yaml
+[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("ZXU5RUU3WVZMTVFTZFNVaQ=="))
+Login to argocd with admin and password
+
+//Push project to github
+//Create argocd
+NEW APP
+
+Config:-
+Application Name:
+gitops-demo
+Project:
+default
+Sync Policy:
+Automatic
+Repository URL:
+YOUR_GITHUB_REPO
+Path:
+k8s
+Cluster URL:
+https://kubernetes.default.svc
+Namespace:
+default
+
+
+//Watch GitOps Working
+Change in java code
+mvn clean package
+docker build -t gitops-demo:v2 .
+//update yaml
+image: gitops-demo:v2
+//commit and push
+
+//observe gitops
+OutOfSync
+→
+Syncing
+→
+Healthy
