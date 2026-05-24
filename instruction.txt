@@ -1,0 +1,28 @@
+Architecture=====================
+Spring Boot App
+    ↓
+Docker Image
+    ↓
+Kubernetes Deployment YAML
+    ↓
+Push YAML to GitHub
+    ↓
+ArgoCD watches GitHub
+    ↓
+Automatically deploys to Kubernetes
+
+Then-->
+Change YAML in GitHub
+    ↓
+ArgoCD auto-syncs
+    ↓
+Kubernetes updates automatically
+
+
+//Switch to minikube
+kubectl config get-contexts
+kubectl config use-context minikube
+minikube status
+minikube start
+kubectl apply -f k8s/
+
